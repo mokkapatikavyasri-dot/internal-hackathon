@@ -22,6 +22,7 @@ import { LeftPanel } from './components/LeftPanel';
 import { CenterPanel } from './components/CenterPanel';
 import { RightPanel } from './components/RightPanel';
 import { JudgePitchModal } from './components/JudgePitchModal';
+import { RescueOperationDashboard } from './components/RescueOperationDashboard';
 
 export default function App() {
   const [wards] = useState<WardGeoData[]>(INITIAL_WARDS);
@@ -32,7 +33,8 @@ export default function App() {
   const [currentScenario, setCurrentScenario] = useState<DemoScenario>('NORMAL_SUMMER');
   const [isSirenEnabled, setIsSirenEnabled] = useState<boolean>(true);
   const [isPitchModalOpen, setIsPitchModalOpen] = useState<boolean>(false);
-  const [alertLanguage, setAlertLanguage] = useState<'EN' | 'HI'>('EN');
+  const [isRescueDashboardOpen, setIsRescueDashboardOpen] = useState<boolean>(false);
+  const [alertLanguage, setAlertLanguage] = useState<'EN' | 'HI' | 'TE'>('EN');
   const [isSpeaking, setIsSpeaking] = useState<boolean>(false);
   const [speakingLogId, setSpeakingLogId] = useState<string | null>(null);
 
@@ -68,7 +70,7 @@ export default function App() {
   }, []);
 
   // Handler for verbal speech broadcast
-  const handleSpeakLog = (log: DispatchLog, lang: 'EN' | 'HI' = alertLanguage) => {
+  const handleSpeakLog = (log: DispatchLog, lang: 'EN' | 'HI' | 'TE' = alertLanguage) => {
     if (!isSpeechSynthesisSupported()) {
       console.warn('Speech synthesis not supported');
       return;
@@ -199,6 +201,7 @@ export default function App() {
         status: 'TRANSMITTING',
         messageEn: '🚨 [CRITICAL NDRF EVACUATION ORDER] Flash Flood & Cloudburst threat detected in Alaknanda Gorge. Proceed IMMEDIATELY via Route A to High Ground Army Helipad. Estimated Lead Time: 14 mins.',
         messageHi: '🚨 [एनडीआरएफ आपातकालीन निकासी आदेश] अलकनंदा घाटी में बादल फटने और अचानक बाढ़ का गंभीर खतरा। तुरंत सुरक्षित आर्मी हेलीपैड शेल्टर की ओर जाएं।',
+        messageTe: '🚨 [ఎన్‌డిఆర్‌ఎఫ్ అత్యవసర తరలింపు ఉత్తర్వు] అలకనంద లోయలో క్లౌడ్‌బర్స్ట్ మరియు ఆకస్మిక వరద ముప్పు. తక్షణమే రక్షిత ఆర్మీ హెలిప్యాడ్ షెల్టర్‌కు తరలివెళ్లండి. మిగిలి ఉన్న సమయం: 14 నిమిషాలు.',
       };
 
       setDispatchLogs((prev) => [newLog, ...prev]);
@@ -270,6 +273,7 @@ export default function App() {
       status: 'DELIVERED',
       messageEn: `[NDRF MANUAL CAP BROADCAST] ${activeFFRIResult.threatLevel} alert for ${selectedWard.name}. FFRI Index: ${activeFFRIResult.ffriScore}. Safe Shelter: ${selectedWard.primaryShelter.name}.`,
       messageHi: `[एनडीआरएफ प्रसारण] ${selectedWard.name} के लिए चेतावनी। जोखिम सूचकांक: ${activeFFRIResult.ffriScore}। सुरक्षित आश्रय स्थल: ${selectedWard.primaryShelter.name}।`,
+      messageTe: `[ఎన్‌డిఆర్‌ఎఫ్ అధికారిక ప్రసారం] ${selectedWard.name} కు హెచ్చరిక. ముప్పు సూచిక: ${activeFFRIResult.ffriScore}. రక్షిత పునరావాస కేంద్రం: ${selectedWard.primaryShelter.name}.`,
     };
 
     setDispatchLogs((prev) => [newLog, ...prev]);
@@ -292,6 +296,7 @@ export default function App() {
         threatLevel={activeFFRIResult.threatLevel}
         onSelectScenario={handleSelectScenario}
         onOpenPitchModal={() => setIsPitchModalOpen(true)}
+        onOpenRescueDashboard={() => setIsRescueDashboardOpen(true)}
         isSirenEnabled={isSirenEnabled}
         onToggleSiren={() => {
           if (isSirenEnabled) {
@@ -346,6 +351,7 @@ export default function App() {
             ffriResult={activeFFRIResult}
             dispatchLogs={dispatchLogs}
             onTriggerManualAlert={handleTriggerManualAlert}
+            onOpenRescueDashboard={() => setIsRescueDashboardOpen(true)}
             alertLanguage={alertLanguage}
             onChangeLanguage={(lang) => {
               setAlertLanguage(lang);
@@ -361,7 +367,18 @@ export default function App() {
         </div>
       </div>
 
-      {/* 3. Judge Pitch & Technical Blueprint Modal */}
+      {/* 3. Rescue Fleet Operations Dashboard Modal */}
+      <RescueOperationDashboard
+        isOpen={isRescueDashboardOpen}
+        onClose={() => setIsRescueDashboardOpen(false)}
+        wards={wards}
+        selectedWard={selectedWard}
+        telemetries={telemetries}
+        ffriResults={allFFRIResults}
+        onSelectWard={(w) => setSelectedWardId(w.id)}
+      />
+
+      {/* 4. Judge Pitch & Technical Blueprint Modal */}
       <JudgePitchModal
         isOpen={isPitchModalOpen}
         onClose={() => setIsPitchModalOpen(false)}

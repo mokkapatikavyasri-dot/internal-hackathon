@@ -66,6 +66,7 @@ export interface DispatchLog {
   status: 'QUEUED' | 'TRANSMITTING' | 'DELIVERED' | 'ACKNOWLEDGED';
   messageEn: string;
   messageHi: string;
+  messageTe?: string;
 }
 
 export interface TelemetryHistoryPoint {

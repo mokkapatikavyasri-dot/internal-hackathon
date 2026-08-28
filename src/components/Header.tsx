@@ -13,7 +13,8 @@ import {
   WifiOff, 
   Layers,
   Square,
-  Mic
+  Mic,
+  LifeBuoy
 } from 'lucide-react';
 import { DemoScenario, ThreatLevel } from '../types';
 
@@ -22,11 +23,12 @@ interface HeaderProps {
   threatLevel: ThreatLevel;
   onSelectScenario: (scenario: DemoScenario) => void;
   onOpenPitchModal: () => void;
+  onOpenRescueDashboard?: () => void;
   isSirenEnabled: boolean;
   onToggleSiren: () => void;
   onResetToNormal: () => void;
-  alertLanguage?: 'EN' | 'HI';
-  onChangeLanguage?: (lang: 'EN' | 'HI') => void;
+  alertLanguage?: 'EN' | 'HI' | 'TE';
+  onChangeLanguage?: (lang: 'EN' | 'HI' | 'TE') => void;
   isSpeaking?: boolean;
   onStopSpeech?: () => void;
   onTestVoiceAlert?: () => void;
@@ -37,6 +39,7 @@ export const Header: React.FC<HeaderProps> = ({
   threatLevel,
   onSelectScenario,
   onOpenPitchModal,
+  onOpenRescueDashboard,
   isSirenEnabled,
   onToggleSiren,
   onResetToNormal,
@@ -216,6 +219,18 @@ export const Header: React.FC<HeaderProps> = ({
               >
                 हिन्दी
               </button>
+              <button
+                id="btn-voice-lang-te"
+                onClick={() => onChangeLanguage && onChangeLanguage('TE')}
+                className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all ${
+                  alertLanguage === 'TE'
+                    ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+                title="Switch to Telugu voice alert (తెలుగు)"
+              >
+                తెలుగు
+              </button>
             </div>
 
             {/* Speaking animation / Stop Button */}
@@ -264,6 +279,19 @@ export const Header: React.FC<HeaderProps> = ({
           >
             {isSirenEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
           </button>
+
+          {/* Rescue Operations Dashboard Quick Launch */}
+          {onOpenRescueDashboard && (
+            <button
+              id="btn-open-rescue-dashboard"
+              onClick={onOpenRescueDashboard}
+              className="px-3 py-1.5 bg-gradient-to-r from-rose-700 via-rose-600 to-amber-600 hover:from-rose-600 hover:to-amber-500 text-white text-xs font-bold rounded-lg shadow-md shadow-rose-900/40 flex items-center gap-1.5 transition-all border border-rose-400/40"
+              title="Open NDRF Rescue Operations Dashboard & Tactical VoIP Comms"
+            >
+              <LifeBuoy className="w-3.5 h-3.5 text-rose-200 animate-spin-slow" />
+              <span>🚨 Rescue Fleet Ops</span>
+            </button>
+          )}
 
           {/* Judge Pitch & Defense Modal */}
           <button

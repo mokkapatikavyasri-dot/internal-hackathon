@@ -548,6 +548,7 @@ export const INITIAL_DISPATCH_LOGS: DispatchLog[] = [
     status: 'DELIVERED',
     messageEn: '[NDRF ADVISORY] Amber Alert: Rising discharge in Dhauliganga catchment. Village heads keep muster points ready.',
     messageHi: '[एनडीआरएफ सलाह] अंबर चेतावनी: धौलीगंगा जलग्रहण क्षेत्र में जलस्तर बढ़ रहा है। ग्राम प्रधान तैयार रहें।',
+    messageTe: '[ఎన్‌డిఆర్‌ఎఫ్ సలహా] ఆరెంజ్ అలర్ట్: ధౌలీగంగా నదీ పరీవాహక ప్రాంతంలో నీటి ప్రవాహం పెరుగుతోంది. గ్రామ పెద్దలు పునరావాస కేంద్రాలను సిద్ధంగా ఉంచండి.',
   },
   {
     id: 'DISP-2026-9811',
@@ -562,6 +563,7 @@ export const INITIAL_DISPATCH_LOGS: DispatchLog[] = [
     status: 'ACKNOWLEDGED',
     messageEn: '[SDMA UPDATE] Routine hydrological surveillance active in Alaknanda basin. Normal runoff flow.',
     messageHi: '[एसडीएमए अपडेट] अलकनंदा बेसिन में नियमित निगरानी सक्रिय है। स्थिति सामान्य है।',
+    messageTe: '[ఎస్‌డిఎమ్‌ఎ అప్‌డేట్] అలకనంద బేసిన్‌లో సాధారణ హైడ్రోలాజికల్ నిఘా కొనసాగుతోంది. వరద ప్రవాహం సాధారణ స్థితిలో ఉంది.',
   },
 ];
 

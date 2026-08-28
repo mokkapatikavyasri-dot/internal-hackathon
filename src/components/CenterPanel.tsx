@@ -1276,9 +1276,9 @@ export const CenterPanel: React.FC<CenterPanelProps> = ({
 
       </div>
 
-      {/* Floating 3D Isometric View & Pitch / Bearing Terrain Elevation Controller */}
+      {/* Floating 3D Isometric View & Pitch / Bearing Terrain Elevation Controller (Draggable) */}
       {showIsometricHud && (
-        <div className="absolute top-16 right-3 z-[1020] animate-in fade-in slide-in-from-right-3">
+        <div className="absolute top-20 right-4 z-[1020] animate-in fade-in slide-in-from-right-3 pointer-events-none">
           <IsometricViewController
             ward={selectedWard}
             telemetry={telemetries[selectedWard.id]}

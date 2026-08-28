@@ -39,11 +39,12 @@ interface RightPanelProps {
   ffriResult: FFRICalculationResult;
   dispatchLogs: DispatchLog[];
   onTriggerManualAlert: () => void;
-  alertLanguage?: 'EN' | 'HI';
-  onChangeLanguage?: (lang: 'EN' | 'HI') => void;
+  onOpenRescueDashboard?: () => void;
+  alertLanguage?: 'EN' | 'HI' | 'TE';
+  onChangeLanguage?: (lang: 'EN' | 'HI' | 'TE') => void;
   isSpeaking?: boolean;
   speakingLogId?: string | null;
-  onSpeakLog?: (log: DispatchLog, lang?: 'EN' | 'HI') => void;
+  onSpeakLog?: (log: DispatchLog, lang?: 'EN' | 'HI' | 'TE') => void;
   onStopSpeech?: () => void;
 }
 
@@ -53,6 +54,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
   ffriResult,
   dispatchLogs,
   onTriggerManualAlert,
+  onOpenRescueDashboard,
   alertLanguage = 'EN',
   onChangeLanguage,
   isSpeaking = false,
@@ -60,7 +62,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
   onSpeakLog,
   onStopSpeech,
 }) => {
-  const [selectedLang, setSelectedLang] = useState<'EN' | 'HI'>(alertLanguage);
+  const [selectedLang, setSelectedLang] = useState<'EN' | 'HI' | 'TE'>(alertLanguage);
   const [activeTab, setActiveTab] = useState<'DISPATCH' | 'RESCUE_EVAC' | 'EVAC_PLAN' | 'CAP_PAYLOAD'>('RESCUE_EVAC');
   const [downloadSuccess, setDownloadSuccess] = useState<boolean>(false);
   const [evacPlanDownloadSuccess, setEvacPlanDownloadSuccess] = useState<boolean>(false);
@@ -76,7 +78,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
     setSelectedLang(alertLanguage);
   }, [alertLanguage]);
 
-  const handleLangChange = (lang: 'EN' | 'HI') => {
+  const handleLangChange = (lang: 'EN' | 'HI' | 'TE') => {
     setSelectedLang(lang);
     if (onChangeLanguage) {
       onChangeLanguage(lang);
@@ -288,7 +290,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
       ['Strategic Action Directive', ffriResult.recommendedAction, 'NDRF / SDMA Guideline', 'Standard Operating Procedure'],
       [],
       ['=== SECTION 4: ACTIVE EARLY WARNING & ALERT DISPATCH LOGS ==='],
-      ['Alert ID', 'Timestamp', 'Target Ward', 'Threat Level', 'FFRI Score', 'Channel', 'Recipients Target', 'Status', 'Message (English)', 'Message (Hindi)']
+      ['Alert ID', 'Timestamp', 'Target Ward', 'Threat Level', 'FFRI Score', 'Channel', 'Recipients Target', 'Status', 'Message (English)', 'Message (Hindi)', 'Message (Telugu)']
     ];
 
     // Append logs
@@ -303,7 +305,8 @@ export const RightPanel: React.FC<RightPanelProps> = ({
         log.targetCount.toString(),
         log.status,
         log.messageEn,
-        log.messageHi
+        log.messageHi,
+        log.messageTe || ''
       ]);
     });
 
@@ -518,6 +521,13 @@ export const RightPanel: React.FC<RightPanelProps> = ({
             >
               हिन्दी
             </button>
+            <button
+              onClick={() => handleLangChange('TE')}
+              className={`px-1.5 py-0.5 rounded transition-all ${selectedLang === 'TE' ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow' : 'text-slate-400 hover:text-slate-200'}`}
+              title="Telugu Alert Translation"
+            >
+              తెలుగు
+            </button>
           </div>
         </div>
 
@@ -585,7 +595,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
                 <button
                   id="btn-call-rescue-unit"
                   onClick={() => setIsRescueCallModalOpen(true)}
-                  className="w-full py-2 px-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-950/50 transition-all transform active:scale-95"
+                  className="w-full py-2 px-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-950/50 transition-all transform active:scale-95 cursor-pointer"
                   title="Open live VoIP & tactical radio dispatch call to commander"
                 >
                   <PhoneCall className="w-3.5 h-3.5 animate-bounce" />
@@ -615,6 +625,24 @@ export const RightPanel: React.FC<RightPanelProps> = ({
                   )}
                 </button>
               </div>
+
+              {/* View All Rescue Units Dashboard Trigger */}
+              {onOpenRescueDashboard && (
+                <button
+                  id="btn-open-all-rescue-dashboard"
+                  onClick={onOpenRescueDashboard}
+                  className="w-full py-2 px-3 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700/80 text-rose-300 hover:text-white text-xs font-bold flex items-center justify-between transition-all group"
+                  title="Open Full Tactical Rescue Operation Dashboard with all 10 SAR teams"
+                >
+                  <span className="flex items-center gap-1.5">
+                    <LifeBuoy className="w-3.5 h-3.5 text-rose-400 group-hover:rotate-45 transition-transform" />
+                    <span>View All 10 SAR Units & Live Transits</span>
+                  </span>
+                  <span className="text-[10px] font-mono bg-rose-950 px-1.5 py-0.5 rounded text-rose-300 border border-rose-800">
+                    Open Hub ➔
+                  </span>
+                </button>
+              )}
             </div>
 
             {/* 2. Routes Blocked Due to Flood Alert Section */}
@@ -703,7 +731,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
                     )}
                   </div>
                   <div className="text-[10px] text-slate-400">
-                    Browser TTS • {selectedLang === 'HI' ? 'Hindi (हिन्दी)' : 'English (en-IN)'}
+                    Browser TTS • {selectedLang === 'TE' ? 'Telugu (తెలుగు)' : selectedLang === 'HI' ? 'Hindi (हिन्दी)' : 'English (en-IN)'}
                   </div>
                 </div>
               </div>
@@ -732,6 +760,12 @@ export const RightPanel: React.FC<RightPanelProps> = ({
 
             {dispatchLogs.map((log) => {
               const isCurrentlySpeakingThis = isSpeaking && speakingLogId === log.id;
+              const displayMessage = selectedLang === 'TE' 
+                ? (log.messageTe || log.messageEn)
+                : selectedLang === 'HI' 
+                ? log.messageHi 
+                : log.messageEn;
+
               return (
                 <div 
                   key={log.id} 
@@ -758,8 +792,8 @@ export const RightPanel: React.FC<RightPanelProps> = ({
                     </div>
                   </div>
 
-                  <p className="text-slate-200 font-sans text-[11px] leading-relaxed">
-                    {selectedLang === 'EN' ? log.messageEn : log.messageHi}
+                  <p className="text-slate-200 font-sans text-[11px] leading-relaxed font-normal">
+                    {displayMessage}
                   </p>
 
                   <div className="flex items-center justify-between text-[10px] pt-1.5 border-t border-slate-800 text-slate-400 font-mono">
@@ -779,7 +813,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
                               ? 'bg-rose-600 text-white animate-pulse'
                               : 'bg-slate-800 hover:bg-slate-700 text-sky-300 hover:text-white border border-slate-700'
                           }`}
-                          title={`Listen to this dispatch in ${selectedLang === 'HI' ? 'Hindi' : 'English'}`}
+                          title={`Listen to this dispatch in ${selectedLang === 'TE' ? 'Telugu' : selectedLang === 'HI' ? 'Hindi' : 'English'}`}
                         >
                           {isCurrentlySpeakingThis ? (
                             <>
@@ -789,7 +823,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({
                           ) : (
                             <>
                               <Volume2 className="w-2.5 h-2.5 text-sky-400" />
-                              <span>{selectedLang === 'HI' ? 'सुनिए' : 'Listen'}</span>
+                              <span>{selectedLang === 'TE' ? 'వినండి' : selectedLang === 'HI' ? 'सुनिए' : 'Listen'}</span>
                             </>
                           )}
                         </button>
