@@ -1,0 +1,6 @@
+{
+  "name": "NDRF Flash Flood Tactical Command (SIH 26192)",
+  "description": "Hyper-local Flash Flood & Landslide Prediction System for Hilly Regions with IMD gridded telemetry, soil saturation models, flood-blocked route avoidance, safe high-ground evacuation, and allocated rescue team VoIP calling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
